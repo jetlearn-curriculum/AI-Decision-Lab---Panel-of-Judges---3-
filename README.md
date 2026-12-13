@@ -16,14 +16,16 @@ Use this repo as the starting point for Project 7, or as the catch-up checkpoint
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The web page. A box, a button, a stage where three judges talk and hold up their scores, and the verdict. Every word about the topic is filled in from the config file. |
-| `config.json` | The soccer topic: its name, the words on the page, what gets sent in, the verdict method, and the three judges. |
-| `config.musicals.json` | The musicals topic. Same shape, different everything. |
+| `index.html` | The web page (`AI Decision Lab - Panel of Judges`). Shows the yellow sample-answers card with Soccer/Musicals topic switching, the submission box, the animated stage, the verdict, and a **Recent scores** list to rewrite past answers. |
+| `config.json` | The soccer topic: its name, the words on the page, what gets sent in, the verdict method, clickable `examples` (with `recorded` offline responses), and the three judges. |
+| `config.musicals.json` | The musicals topic. Same shape, different everything, including its own `examples` and `recorded` responses. |
 | `avatars/` | The judges' pictures, with moving parts. Add your own judges' pictures here. |
-| `scripts/server.mjs` | The server. Hands out the page, and passes each submission to the panel. |
+| `scripts/server.mjs` | The server. Hands out the page, topic configs, `demo.json`, and passes each submission (with the active topic) to the panel. |
 | `scripts/panel.mjs` | The panel. Asks every judge at the same time, then works out the verdict. |
 | `scripts/judge.mjs` | One judge. Turns a judge in `config.json` into instructions for the AI, adds the two rules, and reads the score out of the answer. |
-| `scripts/ai.mjs` | The only file that talks to the AI. If the AI or the hosting ever changes, this is the only file that changes. |
+| `scripts/ai.mjs` | The only file that talks to the AI. Reads `GEMINI_API_KEY_2` / `GEMINI_API_KEY2` / `GEMINI_API_KEY` / `API_KEY`. |
+| `package.json` | Defines `npm run dev`, `start`, `build`, and `lint` scripts for Node.js 22. |
+| `.env.example` | Template listing `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `PORT`, `CONFIG_PATH`, and `AI_MODEL`. |
 | `.env` | Your secret key. You make this file yourself, and it never gets uploaded. |
 
 ## Run it on your own computer
@@ -42,23 +44,30 @@ You need Node.js 22 or newer. Type `node --version` in a terminal to check.
 3. In a terminal, in the project folder, run:
 
    ```
-   node --env-file=.env scripts/server.mjs
+   npm run dev
    ```
 
+   (Or directly with Node: `node --env-file=.env scripts/server.mjs`.)
+
 4. Open **http://localhost:3000** in your browser.
-5. Type an opinion and press **Ask the panel**.
+5. Click any sample answer in the yellow box above the form—or type your own opinion and press **Ask the panel**.
 
 To stop the server, click in the terminal and press **Ctrl+C**.
 
+## Sample answers, offline replay, and recent scores
+
+- **One-click sample answers (with or without an API key):** The yellow card above the submission box lets visitors switch between **Soccer** and **Musicals** and test examples in one click. Each example in `config.json` and `config.musicals.json` carries a `recorded` fallback response (and `docs/demo.json` is served as an offline fallback too), so clicking a sample answer still works even if no API key is configured or the API is unavailable.
+- **Recent scores:** Up to the last 5 verdicts per topic are saved in the browser's `localStorage`. When a rewrite improves on the previous score, a `+delta` badge appears, and clicking any past entry loads its text back into the box so you can refine it and try again.
+
 ## Switch topic
 
-Add the topic's config file to the end of the command:
+You can switch between **Soccer** and **Musicals** directly in the yellow card at the top of the page—the heading, intro, examples, stage judges, and backend scoring topic all update together.
+
+To start the server with a custom default config file on the command line:
 
 ```
 node --env-file=.env scripts/server.mjs config.musicals.json
 ```
-
-Open **http://localhost:3000** again. The heading, the words, the example and all three judges have changed. Not one line of code did.
 
 Leave the file name off and you get `config.json`, which is soccer.
 
@@ -78,6 +87,7 @@ Leave the file name off and you get `config.json`, which is soccer.
 | `placeholder` | The grey example in the empty box. |
 | `tip` | The small hint under the box. |
 | `verdict` | `"average"`, `"strictest"` or `"majority"`. |
+| `examples` | Optional array of sample answers (`{ label, text, recorded }`) shown in the yellow box above the form. `recorded` lets the example work without an API key. |
 | `judges` | Three judges, each with a `name`, a `character`, a `rubric` saying what a 9, a 5 and a 2 look like, and an optional `avatar` picture and `voice`. |
 
 ### Give your judges faces
@@ -173,5 +183,13 @@ These gaps are on purpose. Each one is fixed in a later project. If you notice o
 - **Odd input gets a score anyway.** One word, nonsense, or a question instead of an opinion still gets a number. Project 8 teaches the judges to ask for more instead.
 - **Nobody has checked the judges are fair.** Project 9 adds a set of test opinions with the verdicts they should get.
 - **It only runs on your computer.** It is not online yet. Project 9 puts it on the internet.
+
+## Deploy with GitHub Actions
+
+Three workflows ship in `.github/workflows/`:
+
+- **CI (`.github/workflows/ci.yml`)**: Runs on pushes and pull requests to `main` to check Node syntax, JSON configs, and the inline script in `index.html`.
+- **GitHub Pages (`.github/workflows/deploy-pages.yml`)**: Builds a static site (`index.html`, `config.json`, `config.musicals.json`, `avatars/`, and `demo.json`) and deploys it to GitHub Pages on push to `main`. In GitHub repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. Sample answers work without a backend or API key.
+- **Google Cloud Run (`.github/workflows/deploy-cloud-run.yml` + `Dockerfile`)**: Manual workflow (`workflow_dispatch`) to deploy the live Node.js server with Gemini API scoring. Add `GCP_SA_KEY` and `GEMINI_API_KEY` as repository secrets in GitHub before running it.
 
 Part of the JetLearn **AI Architects** course, Projects 5 to 7.
