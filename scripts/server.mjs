@@ -38,6 +38,13 @@ const PUBLIC_FILES = {
   // Whichever topic is running, the page asks for it by the same name, so
   // the page never needs to know which file it came from.
   '/config.json': { file: CONFIG_PATH, type: 'application/json; charset=utf-8' },
+  '/config.musicals.json': { file: 'config.musicals.json', type: 'application/json; charset=utf-8' },
+  '/demo.json': { file: 'docs/demo.json', type: 'application/json; charset=utf-8' },
+};
+
+const TOPIC_CONFIGS = {
+  soccer: CONFIG_PATH,
+  musicals: 'config.musicals.json',
 };
 
 // Nobody needs to send more than this. It stops someone from pasting a whole
@@ -64,8 +71,9 @@ async function readBody(req) {
 
 // The config is read fresh every time, so a learner who changes config.json
 // sees the change on the next button press without restarting anything.
-async function loadConfig() {
-  return JSON.parse(await readFile(CONFIG_PATH, 'utf8'));
+async function loadConfig(topic) {
+  const file = TOPIC_CONFIGS[String(topic || '').toLowerCase()] || CONFIG_PATH;
+  return JSON.parse(await readFile(file, 'utf8'));
 }
 
 const server = createServer(async (req, res) => {
@@ -73,10 +81,10 @@ const server = createServer(async (req, res) => {
 
   if (req.method === 'POST' && path === '/api/judge') {
     try {
-      const { submission } = JSON.parse(await readBody(req));
+      const { submission, topic } = JSON.parse(await readBody(req));
       const text = String(submission || '').trim();
       if (!text) return sendJSON(res, 400, { error: 'Type something in the box first.' });
-      const result = await runPanel(await loadConfig(), text);
+      const result = await runPanel(await loadConfig(topic), text);
       return sendJSON(res, 200, result);
     } catch (err) {
       // The full detail goes in the terminal for whoever is running the
@@ -107,9 +115,9 @@ const server = createServer(async (req, res) => {
   send(res, 404, 'text/plain; charset=utf-8', 'Not found');
 });
 
-server.listen(PORT, () => {
-  console.log(`The judges are ready at http://localhost:${PORT} (topic file: ${CONFIG_PATH})`);
-  if (!process.env.GEMINI_API_KEY) {
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`The judges are ready at http://0.0.0.0:${PORT} (topic file: ${CONFIG_PATH})`);
+  if (!(process.env.GEMINI_API_KEY_2 || process.env.GEMINI_API_KEY2 || process.env.GEMINI_API_KEY || process.env.API_KEY)) {
     console.log('Warning: no GEMINI_API_KEY found. The page will load, but the judges cannot score anything yet.');
   }
 });

@@ -49,7 +49,7 @@ async function askOnce(prompt, key) {
 }
 
 export async function askAI(prompt) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY_2 || process.env.GEMINI_API_KEY2 || process.env.GEMINI_API_KEY || process.env.API_KEY;
   if (!key) {
     throw new Error('The GEMINI_API_KEY secret is missing, so the judges cannot think. See the README.');
   }

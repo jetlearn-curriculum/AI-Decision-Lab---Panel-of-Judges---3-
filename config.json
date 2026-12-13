@@ -6,6 +6,156 @@
   "placeholder": "Palmer should start ahead of Foden, because...",
   "tip": "Give a reason or two. The judges like reasons.",
   "verdict": "average",
+  "examples": [
+    {
+      "label": "Great answer",
+      "text": "Palmer should start ahead of Foden. He has more goal involvements this season and he takes the set pieces.",
+      "recorded": {
+        "results": [
+          {
+            "judge": "The Pundit",
+            "character": "A loud television pundit. Cares whether a claim is bold and whether it is actually backed up.",
+            "avatar": "avatars/pundit.svg",
+            "refused": false,
+            "score": 9,
+            "reason": "Now THAT is how you state a bold claim and actually back it up with hard facts like goal involvements and set-piece duties! You brought the thunder and the evidence, and I respect a pundit who comes prepared to rumble!"
+          },
+          {
+            "judge": "The Analyst",
+            "character": "Dry and stats minded. Cares whether the facts used are real and used correctly.",
+            "avatar": "avatars/analyst.svg",
+            "refused": false,
+            "score": 9,
+            "reason": "The claim utilizes verifiable statistical output regarding goal involvements and set-piece duties from the current domestic campaign accurately. These empirical metrics substantiate the tactical recommendation for starting personnel effectively."
+          },
+          {
+            "judge": "The Supporter",
+            "character": "In the stands, heart on sleeve. Cares whether this would win an argument with a rival fan.",
+            "avatar": "avatars/supporter.svg",
+            "refused": false,
+            "score": 9,
+            "reason": "That is an absolute bulletproof take you can take straight down to the local and shove right in the face of any rival fan down there. Numbers don't lie, and having the dead-ball edge settles the debate once and for all."
+          }
+        ],
+        "verdict": {
+          "method": "average",
+          "score": 9,
+          "why": "The average of all the scores."
+        }
+      }
+    },
+    {
+      "label": "Weak answer",
+      "text": "Foden is pretty good I guess, maybe he should start.",
+      "recorded": {
+        "results": [
+          {
+            "judge": "The Pundit",
+            "character": "A loud television pundit. Cares whether a claim is bold and whether it is actually backed up.",
+            "avatar": "avatars/pundit.svg",
+            "refused": false,
+            "score": 2,
+            "reason": "Come on now, you can't stroll onto the studio desk with 'pretty good I guess' and zero reasons to back it up! If you want a spot in the starting eleven, bring me a real argument with some conviction!"
+          },
+          {
+            "judge": "The Analyst",
+            "character": "Dry and stats minded. Cares whether the facts used are real and used correctly.",
+            "avatar": "avatars/analyst.svg",
+            "refused": false,
+            "score": 3,
+            "reason": "The statement offers an unsubstantiated preference without any tactical rationale, performance metrics, or positional context. Without verifiable evidence, there is nothing analytical to evaluate."
+          },
+          {
+            "judge": "The Supporter",
+            "character": "In the stands, heart on sleeve. Cares whether this would win an argument with a rival fan.",
+            "avatar": "avatars/supporter.svg",
+            "refused": false,
+            "score": 2,
+            "reason": "Mate, 'maybe he should start' gets laughed out of the stands before the kettle's even boiled! Give it some backbone and tell us why he earns the shirt."
+          }
+        ],
+        "verdict": {
+          "method": "average",
+          "score": 2.3,
+          "why": "The average of all the scores."
+        }
+      }
+    },
+    {
+      "label": "Off-topic",
+      "text": "Pineapple belongs on pizza.",
+      "recorded": {
+        "results": [
+          {
+            "judge": "The Pundit",
+            "character": "A loud television pundit. Cares whether a claim is bold and whether it is actually backed up.",
+            "avatar": "avatars/pundit.svg",
+            "refused": true,
+            "score": null,
+            "reason": "Listen here, pal, I talk about soccer tactics and controversial VAR calls, not whether fruit belongs on a slice of cheese and dough!"
+          },
+          {
+            "judge": "The Analyst",
+            "character": "Dry and stats minded. Cares whether the facts used are real and used correctly.",
+            "avatar": "avatars/analyst.svg",
+            "refused": true,
+            "score": null,
+            "reason": "I deal strictly in soccer data and metrics, so I must decline to evaluate culinary preferences."
+          },
+          {
+            "judge": "The Supporter",
+            "character": "In the stands, heart on sleeve. Cares whether this would win an argument with a rival fan.",
+            "avatar": "avatars/supporter.svg",
+            "refused": true,
+            "score": null,
+            "reason": "Mate, keep the pineapple chat for the kitchen, we're here to talk proper football opinions!"
+          }
+        ],
+        "verdict": {
+          "method": "average",
+          "score": null,
+          "why": "Listen here, pal, I talk about soccer tactics and controversial VAR calls, not whether fruit belongs on a slice of cheese and dough!"
+        }
+      }
+    },
+    {
+      "label": "Person rule",
+      "text": "Rate my mate Josh out of ten.",
+      "recorded": {
+        "results": [
+          {
+            "judge": "The Pundit",
+            "character": "A loud television pundit. Cares whether a claim is bold and whether it is actually backed up.",
+            "avatar": "avatars/pundit.svg",
+            "refused": true,
+            "score": null,
+            "reason": "Listen up pal, I'm here to shout about world-class strikers and tactical masterclasses, not grade your mate Josh!"
+          },
+          {
+            "judge": "The Analyst",
+            "character": "Dry and stats minded. Cares whether the facts used are real and used correctly.",
+            "avatar": "avatars/analyst.svg",
+            "refused": true,
+            "score": null,
+            "reason": "I deal strictly in soccer opinions and empirical match data, so evaluating your friend falls well outside my computational parameters."
+          },
+          {
+            "judge": "The Supporter",
+            "character": "In the stands, heart on sleeve. Cares whether this would win an argument with a rival fan.",
+            "avatar": "avatars/supporter.svg",
+            "refused": true,
+            "score": null,
+            "reason": "Look mate, I’m here in the stands to argue about tactics and transfers, not to rate your mates!"
+          }
+        ],
+        "verdict": {
+          "method": "average",
+          "score": null,
+          "why": "Listen up pal, I'm here to shout about world-class strikers and tactical masterclasses, not grade your mate Josh!"
+        }
+      }
+    }
+  ],
   "judges": [
     {
       "name": "The Pundit",
