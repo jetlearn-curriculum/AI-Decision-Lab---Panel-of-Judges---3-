@@ -45,6 +45,23 @@ To test any custom opinion with live AI judges scoring in real time:
 3. Google AI Studio manages the dev server and dependencies automatically on port 3000.
 4. Type any opinion into the box and press **Ask the panel** to get live real-time scoring and commentary from all three judges.
 
+### 3. How to add your Gemini API key in GitHub (Optional)
+
+If you want to keep your Gemini API key stored securely in your GitHub repository:
+
+1. **Get an API Key**:
+   - Go to [Google AI Studio API Keys](https://aistudio.google.com/app/apikey).
+   - Sign in and click **Create API key** to copy your key.
+2. **Add to GitHub Secrets**:
+   - In your GitHub repository, click the **Settings** tab at the top.
+   - In the left sidebar, expand **Secrets and variables** and select **Actions**.
+   - Click the green **New repository secret** button.
+   - Set **Name** to `GEMINI_API_KEY` (or `GEMINI_API_KEY_2`).
+   - For **Secret**, paste your key.
+   - Click **Add secret**.
+
+> **Note:** Static GitHub Pages does not require an API key—the sample answers and offline replays work out of the box with zero configuration. An API key is only used when running live interactive scoring in Google AI Studio.
+
 ## Sample answers and recent scores
 
 - **One-click sample answers (works even without an API key):** The yellow card above the submission box lets visitors switch between **Soccer** and **Musicals** and test examples in one click. Each example carries recorded fallback responses, so the judges talk and score even when static or offline.
