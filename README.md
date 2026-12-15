@@ -28,36 +28,27 @@ Use this repo as the starting point for Project 7, or as the catch-up checkpoint
 | `.env.example` | Template listing `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `PORT`, `CONFIG_PATH`, and `AI_MODEL`. |
 | `.env` | Your secret key. You make this file yourself, and it never gets uploaded. |
 
-## Run it on your own computer
+## How to run and test
 
-You need Node.js 22 or newer. Type `node --version` in a terminal to check.
+### 1. Try on GitHub Pages (Static site · no API key needed)
 
-1. Press **Use this template** at the top of this page to make your own copy. Then get it onto your computer: press the green **Code** button and choose **Download ZIP**, and unzip it.
-2. In the project folder, make a file called `.env` with one line in it:
+The site is deployed automatically to GitHub Pages via GitHub Actions:
+- **Zero setup:** Visitors can click the sample answers for **Soccer** and **Musicals** directly in their browser.
+- **Offline recorded replay:** Each sample answer includes pre-recorded judge explanations and scores, so the entire animated panel works without a backend or API key.
+- **Recent scores:** The browser remembers your recent verdicts so you can click any past take to load it back into the box and rewrite it.
 
-   ```
-   GEMINI_API_KEY=paste-your-key-here
-   ```
+### 2. Run live in Google AI Studio (With your own Gemini API key)
 
-   There is an example in `.env.example`. The `.gitignore` file stops `.env` from ever being uploaded.
+To test any custom opinion with live AI judges scoring in real time:
+1. Import this GitHub repository into **Google AI Studio** (Build mode).
+2. Configure your `GEMINI_API_KEY` (or `GEMINI_API_KEY_2`) in **Settings > Secrets**.
+3. Google AI Studio manages the dev server and dependencies automatically on port 3000.
+4. Type any opinion into the box and press **Ask the panel** to get live real-time scoring and commentary from all three judges.
 
-3. In a terminal, in the project folder, run:
+## Sample answers and recent scores
 
-   ```
-   npm run dev
-   ```
-
-   (Or directly with Node: `node --env-file=.env scripts/server.mjs`.)
-
-4. Open **http://localhost:3000** in your browser.
-5. Click any sample answer in the yellow box above the form—or type your own opinion and press **Ask the panel**.
-
-To stop the server, click in the terminal and press **Ctrl+C**.
-
-## Sample answers, offline replay, and recent scores
-
-- **One-click sample answers (with or without an API key):** The yellow card above the submission box lets visitors switch between **Soccer** and **Musicals** and test examples in one click. Each example in `config.json` and `config.musicals.json` carries a `recorded` fallback response (and `docs/demo.json` is served as an offline fallback too), so clicking a sample answer still works even if no API key is configured or the API is unavailable.
-- **Recent scores:** Up to the last 5 verdicts per topic are saved in the browser's `localStorage`. When a rewrite improves on the previous score, a `+delta` badge appears, and clicking any past entry loads its text back into the box so you can refine it and try again.
+- **One-click sample answers (works even without an API key):** The yellow card above the submission box lets visitors switch between **Soccer** and **Musicals** and test examples in one click. Each example carries recorded fallback responses, so the judges talk and score even when static or offline.
+- **Recent scores:** Your last few verdicts are saved in browser storage. Click any past answer card to load it back into the box and rewrite it to improve your score.
 
 ## Switch topic
 
@@ -186,10 +177,18 @@ These gaps are on purpose. Each one is fixed in a later project. If you notice o
 
 ## Deploy with GitHub Actions
 
-Three workflows ship in `.github/workflows/`:
+This repository includes automated workflows in `.github/workflows/`:
 
-- **CI (`.github/workflows/ci.yml`)**: Runs on pushes and pull requests to `main` to check Node syntax, JSON configs, and the inline script in `index.html`.
-- **GitHub Pages (`.github/workflows/deploy-pages.yml`)**: Builds a static site (`index.html`, `config.json`, `config.musicals.json`, `avatars/`, and `demo.json`) and deploys it to GitHub Pages on push to `main`. In GitHub repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. Sample answers work without a backend or API key.
-- **Google Cloud Run (`.github/workflows/deploy-cloud-run.yml` + `Dockerfile`)**: Manual workflow (`workflow_dispatch`) to deploy the live Node.js server with Gemini API scoring. Add `GCP_SA_KEY` and `GEMINI_API_KEY` as repository secrets in GitHub before running it.
+- **Static GitHub Pages Deployment (`.github/workflows/deploy-pages.yml`)**:
+  Builds and deploys the static site (`index.html`, `config.json`, `config.musicals.json`, `avatars/`, and `demo.json`) to GitHub Pages on every push to `main` (or via manual trigger).
+  
+  **How to enable in your GitHub repository:**
+  1. Open your repository on GitHub.
+  2. Go to **Settings > Pages**.
+  3. Under **Build and deployment > Source**, select **GitHub Actions**.
+  4. On the next push (or manual run under the **Actions** tab), your site is live with clickable sample answers and offline replays—no cloud servers or API keys required!
+
+- **CI Validation (`.github/workflows/ci.yml`)**:
+  Runs on pushes and pull requests to `main` to validate Node scripts, JSON configurations, and inline scripts.
 
 Part of the JetLearn **AI Architects** course, Projects 5 to 7.

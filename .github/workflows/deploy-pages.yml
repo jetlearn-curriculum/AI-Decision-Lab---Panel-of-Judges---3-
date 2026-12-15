@@ -24,6 +24,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
+          touch _site/.nojekyll
           cp index.html config.json config.musicals.json _site/
           cp -r avatars _site/avatars
           cp docs/demo.json _site/demo.json
